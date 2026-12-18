@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Seller Questionnaire — Brandon Guzzardo</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link rel="canonical" href="https://www.brandonguzzardo.com/park-story-form">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#080E1A;--dark:#0D1623;--card:#111C2D;--orange:#E8601C;--orange2:#F07030;--light:#B8CDD8;--white:#F0F4F8;--text:#D0DCE8;--muted:#7A92A8;--border:rgba(108,160,200,0.15)}
+body{background:var(--navy);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.6}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 60px;background:rgba(8,14,26,.85);border-bottom:1px solid var(--border)}
+.nav-name{font-family:'Syne',sans-serif;font-weight:800;color:var(--white);letter-spacing:.04em}
+.nav-name span{color:var(--orange)}
+main{max-width:760px;margin:0 auto;padding:72px 24px 96px}
+.eyebrow{color:var(--orange);font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+h1{font-family:'Syne',sans-serif;font-size:clamp(34px,6vw,52px);line-height:1.08;color:var(--white);margin-bottom:18px}
+.sub{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:42px}
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.form-row{display:flex;gap:16px}.form-row .form-group{flex:1;min-width:0}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.form-group input,.form-group textarea{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 16px;color:var(--light);font-family:inherit;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+.form-group textarea{resize:vertical;min-height:96px}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,96,28,.12)}
+.form-section{font-family:'Syne',sans-serif;color:var(--white);font-size:22px;margin:30px 0 2px;padding-top:26px;border-top:1px solid var(--border)}
+.upload-note{font-size:13px;color:var(--muted)}
+.btn-primary{background:var(--orange);color:#fff;border:none;border-radius:8px;padding:14px 32px;font-size:15px;font-weight:500;cursor:pointer;font-family:inherit}
+.btn-primary:hover{background:var(--orange2)}
+.form-note{font-size:12px;color:var(--muted)}
+.form-success{display:none;background:var(--card);border:1px solid var(--orange);border-radius:8px;padding:24px;text-align:center;color:var(--light)}
+.form-success strong{color:var(--orange)}
+footer{background:var(--dark);border-top:1px solid var(--border);padding:24px 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none;margin-right:18px}footer a:hover{color:var(--orange)}
+@media(max-width:600px){nav,footer{padding:16px 24px}.form-row{flex-direction:column}}
+</style></head><body>
+<nav><div class="nav-name">BRANDON <span>GUZZARDO</span></div></nav>
+<main>
+<div class="eyebrow">Seller Questionnaire</div>
+<h1>Tell Me the Real Story of Your Park</h1>
+<p class="sub">Thank you for speaking with me about your property and agreeing to provide further context and information on it. This questionnaire helps me understand your park and what a good outcome looks like for you, so I can take your real story to my buyers exactly as you tell it.</p>
+<p class="sub">Please answer at your leisure, and only in the detail you are comfortable sharing. Ranges and best estimates are perfectly fine where exact figures are not handy. If any question is easier to talk through live, then indicate that in your response and we will proceed from there.</p>
+<p class="sub">Once you have answered the questions below and submitted the form you will receive a confirmation email letting you know that the form was successfully submitted. In that email you will have the opportunity to attach any supporting documents you might want to provide such as images, financials, rent rolls, surveys, etc. Simply attach all of that and send it as a reply to that email.</p>
+<p class="sub">That is it. Easy and clean.</p>
+<p class="sub">Thank you again for taking the time to speak with me and share this information. Me and my team look forward to helping you finally take this story in the direction you want.</p>
+<form class="contact-form" id="sellerForm" action="https://formspree.io/f/mpprjjqk" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_subject" value="Seller Questionnaire Submission">
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+<div class="form-row">
+<div class="form-group"><label for="name">Your Name</label><input id="name" name="name" required placeholder="Your full name"></div>
+<div class="form-group"><label for="email">Your Email</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+</div>
+<div class="form-row">
+<div class="form-group"><label for="phone">Your Phone</label><input id="phone" name="phone" type="tel" placeholder="Best number to reach you"></div>
+<div class="form-group"><label for="park">Park Name and Location</label><input id="park" name="park_name_location" placeholder="Park name, city, state"></div>
+</div>
+<h3 class="form-section">The Park Today</h3>
+<div class="form-group"><label for="q1">1. Is the park open and taking guests today?</label><textarea id="q1" name="q1_is_the_park_open_and_taking_guests_today" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<div class="form-group"><label for="q2">2. About how many sites are occupied right now, and how does that change through the year?</label><textarea id="q2" name="q2_about_how_many_sites_are_occupied_right_" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<div class="form-group"><label for="q3">3. What are guests paying today for 30-amp and 50-amp sites, and what is included in that rate?</label><textarea id="q3" name="q3_what_are_guests_paying_today_for_30-amp_" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<div class="form-group"><label for="q4">4. Are reservations coming in for the upcoming outage period, and how are those bookings being handled?</label><textarea id="q4" name="q4_are_reservations_coming_in_for_the_upcom" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<h3 class="form-section">Running the Park</h3>
+<div class="form-group"><label for="q5">5. Who runs the park day to day right now, and who handles guest calls, reservations, and maintenance?</label><textarea id="q5" name="q5_who_runs_the_park_day_to_day_right_now_" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<div class="form-group"><label for="q6">6. What is the hardest part of owning and running the park from a distance?</label><textarea id="q6" name="q6_what_is_the_hardest_part_of_owning_and_r" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<div class="form-group"><label for="q7">7. Is there a manager residence, rental unit, or RV site where an onsite manager could stay while the park is being brought up to speed?</label><textarea id="q7" name="q7_is_there_a_manager_residence_rental_uni" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<div class="form-group"><label for="q8">8. What repairs or upgrades do you already know the park needs, and is anything urgent?</label><textarea id="q8" name="q8_what_repairs_or_upgrades_do_you_already_" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<h3 class="form-section">Numbers and Records</h3>
+<div class="form-group"><label for="q9">9. What did the park bring in over the last twelve months, even as a range, and what were the main expenses?</label><textarea id="q9" name="q9_what_did_the_park_bring_in_over_the_last" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<div class="form-group"><label for="q10">10. What records exist that a buyer could review under a confidentiality agreement, such as tax returns, profit and loss statements, bank deposits, or a rent roll?</label><textarea id="q10" name="q10_what_records_exist_that_a_buyer_could_re" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<div class="form-group"><label for="q11">11. Who would send those records, and what would you need from us first?</label><textarea id="q11" name="q11_who_would_send_those_records_and_what_w" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<h3 class="form-section">Your Brokerage Agreement</h3>
+<div class="form-group"><label for="q12">12. Are you still under an agreement with your broker and brokerage for the park?</label><textarea id="q12" name="q12_are_you_still_under_an_agreement_with_yo" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<div class="form-group"><label for="q13">13. If so, who at the firm should receive document requests and any offer, so everything stays clean and inside your agreement?</label><textarea id="q13" name="q13_if_so_who_at_the_firm_should_receive_do" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<div class="form-group"><label for="q14">14. Is there anything about that agreement, such as timing or commission, that a buyer needs to understand up front?</label><textarea id="q14" name="q14_is_there_anything_about_that_agreement_" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<h3 class="form-section">What Conveys</h3>
+<div class="form-group"><label for="q15">15. What is included in a sale of the park, such as land, sites, utility systems, laundry equipment, rental units, furnishings, the website, and the park name?</label><textarea id="q15" name="q15_what_is_included_in_a_sale_of_the_park_" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<div class="form-group"><label for="q16">16. Is anything on the property owned by someone else, leased, or excluded from a sale?</label><textarea id="q16" name="q16_is_anything_on_the_property_owned_by_som" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<h3 class="form-section">What a Good Outcome Looks Like for You</h3>
+<div class="form-group"><label for="q17">17. If this goes the way you hope, what does a clean, good outcome look like for you in price, timing, and simplicity?</label><textarea id="q17" name="q17_if_this_goes_the_way_you_hope_what_does" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<div class="form-group"><label for="q18">18. How do you feel about a structure where you receive a monthly check for a period of time, followed by a final lump sum that completes your total price, if the total and the security behind it are right?</label><textarea id="q18" name="q18_how_do_you_feel_about_a_structure_where_" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<div class="form-group"><label for="q19">19. What would need to be true for you to feel completely comfortable saying yes to a deal?</label><textarea id="q19" name="q19_what_would_need_to_be_true_for_you_to_fe" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+<div class="form-group"><label for="q20">20. Is there anything about the park, or about what you need, that we have not asked and should understand?</label><textarea id="q20" name="q20_is_there_anything_about_the_park_or_abo" placeholder="Answer in whatever detail you are comfortable with. Ranges and best estimates are fine."></textarea></div>
+
+<div><button class="btn-primary" type="submit">Submit Questionnaire →</button><p class="form-note" style="margin-top:12px">Your answers go directly to Brandon. No spam, ever.</p></div>
+</form>
+<div class="form-success" id="formSuccess"><strong>Questionnaire received.</strong><br><br>Thank you for trusting me with the real story of your park.<br><br>Please watch your email. I will personally send you a confirmation that your questionnaire arrived, and in that email I will ask you to reply with any supporting documents or images you would like to attach.</div>
+</main>
+<footer><div>© 2026 Brandon Guzzardo</div><div><a href="https://www.facebook.com/profile.php?id=100000870251566">Facebook</a><a href="https://www.linkedin.com/in/brandon-guzzardo-a50151447">LinkedIn</a><a href="https://www.instagram.com/brandonguzzardo">Instagram</a></div><div>Built with AI · Designed with Intent</div></footer>
+<script>
+var form=document.getElementById('sellerForm'),success=document.getElementById('formSuccess');
+form.addEventListener('submit',function(e){e.preventDefault();var btn=form.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
+fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}}).then(function(r){if(r.ok){form.style.display='none';success.style.display='block';window.scrollTo(0,0);}else{btn.disabled=false;btn.textContent='Submit Questionnaire →';alert('Something went wrong. Please email me directly at brandonjguzzardo@gmail.com');}}).catch(function(){btn.disabled=false;btn.textContent='Submit Questionnaire →';alert('Something went wrong. Please email me directly at brandonjguzzardo@gmail.com');});});
+</script></body></html>
