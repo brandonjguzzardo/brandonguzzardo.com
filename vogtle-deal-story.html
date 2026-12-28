@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vogtle Deal Story — Brandon Guzzardo</title>
+<link rel="icon" type="image/png" href="images/favicon.png"/>
+<link rel="apple-touch-icon" href="images/favicon.png"/>
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+/* Cloned from brandonguzzardo.com index.html: variables (line ~51),
+   section shared styles (~367), skills cards (~471-545).
+   Adapted only for one large live-reference card. */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#080E1A;
+  --dark:#0D1623;
+  --card:#111C2D;
+  --card2:#162035;
+  --orange:#E8601C;
+  --orange2:#F07030;
+  --gold:#C49A2A;
+  --gold2:#DDB94A;
+  --steel:#6B8AA8;
+  --light:#B8CDD8;
+  --white:#F0F4F8;
+  --text:#D0DCE8;
+  --muted:#7A92A8;
+  --border:rgba(108,160,200,0.15);
+  --border2:rgba(232,96,28,0.25);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px}
+
+/* ── NAV ───────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 60px;
+  background:rgba(8,14,26,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  transition:padding .3s;
+}
+nav.scrolled{padding:12px 60px}
+.nav-logo{
+  display:inline-flex;align-items:center;
+  text-decoration:none;
+  transition:opacity .2s;
+}
+.nav-logo:hover{opacity:0.85}
+.nav-logo img{height:40px;width:auto;display:block}
+@media(max-width:600px){
+  .nav-logo img{height:34px}
+}
+.nav-links{display:flex;gap:36px;list-style:none;align-items:center}
+.nav-links > li{position:relative}
+.nav-links a,.nav-links button.dropdown-toggle{
+  color:var(--muted);
+  text-decoration:none;
+  background:none;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  transition:color .2s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.nav-links a:hover,.nav-links button.dropdown-toggle:hover{color:var(--orange)}
+.dropdown-toggle .caret{font-size:9px;transition:transform .2s}
+.nav-links li.open .dropdown-toggle .caret{transform:rotate(180deg)}
+
+/* Dropdown menu — right-aligned since it's the last nav item */
+.dropdown-menu{
+  position:absolute;top:calc(100% + 14px);right:0;left:auto;
+  transform:translateY(-8px);
+  background:rgba(13,22,35,0.97);backdrop-filter:blur(14px);
+  border:1px solid var(--border);border-radius:8px;
+  padding:8px;min-width:240px;
+  list-style:none;
+  box-shadow:0 12px 32px rgba(0,0,0,0.5);
+  opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;
+}
+.nav-links li.open .dropdown-menu{
+  opacity:1;pointer-events:auto;
+  transform:translateY(0);
+}
+.dropdown-menu li{border-radius:4px}
+.dropdown-menu a{
+  display:block;padding:10px 14px;
+  font-size:13px;font-weight:500;
+  letter-spacing:0.5px;text-transform:none;
+  color:var(--light);text-align:left;
+  border-radius:4px;
+  transition:background .15s,color .15s;
+}
+.dropdown-menu a:hover{background:rgba(232,96,28,0.08);color:var(--orange)}
+.dropdown-menu .dm-label{
+  font-size:9px;color:var(--muted);letter-spacing:1.5px;
+  text-transform:uppercase;padding:0 14px 6px;display:block;
+}
+.dropdown-menu .dm-divider{height:1px;background:var(--border);margin:6px 0}
+.dropdown-menu .dm-status{
+  font-size:9px;color:var(--muted);letter-spacing:1px;
+  text-transform:uppercase;margin-left:8px;
+  padding:1px 6px;border-radius:4px;
+  background:rgba(108,160,200,0.1);
+}
+.dropdown-menu .dm-status.live{color:#60C878;background:rgba(80,200,120,0.1)}
+.dropdown-menu .dm-status.soon{color:var(--orange2);background:rgba(232,96,28,0.1)}
+
+/* Mobile menu sub-items (used in mobile-menu) */
+.mobile-menu-links .mm-section{
+  color:var(--muted);font-size:11px;letter-spacing:2px;
+  margin-top:8px;padding:12px 16px 4px;display:block;
+  text-transform:uppercase;
+}
+.mobile-menu-links .mm-sub{
+  padding-left:32px;font-size:13px;letter-spacing:0.8px;text-transform:none;
+}
+
+.nav-cta{
+  background:var(--orange);
+  color:#fff;
+  padding:8px 20px;
+  border-radius:4px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  transition:background .2s,transform .1s;
+}
+.nav-cta:hover{background:var(--orange2);transform:translateY(-1px)}
+
+/* ── HAMBURGER TOGGLE ─────────────────── */
+.nav-toggle{
+  display:none;
+  background:transparent;border:none;
+  cursor:pointer;
+  width:32px;height:32px;
+  flex-direction:column;justify-content:center;align-items:center;
+  gap:5px;
+  padding:0;
+  margin-left:12px;
+}
+.nav-toggle span{
+  display:block;
+  width:22px;height:2px;
+  background:var(--white);
+  border-radius:2px;
+  transition:transform .3s,opacity .2s;
+}
+.nav-toggle.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.active span:nth-child(2){opacity:0}
+.nav-toggle.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ── MOBILE MENU PANEL ─────────────────── */
+.mobile-menu{
+  position:fixed;
+  top:0;left:0;right:0;
+  background:rgba(8,14,26,0.98);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:80px 24px 32px;
+  z-index:90;
+  transform:translateY(-100%);
+  transition:transform .35s ease;
+  pointer-events:none;
+}
+.mobile-menu.open{
+  transform:translateY(0);
+  pointer-events:auto;
+}
+.mobile-menu-links{list-style:none;display:flex;flex-direction:column;gap:4px}
+.mobile-menu-links a{
+  display:block;
+  padding:14px 16px;
+  color:var(--light);
+  text-decoration:none;
+  font-size:15px;font-weight:500;
+  letter-spacing:1.5px;text-transform:uppercase;
+  border-left:2px solid transparent;
+  transition:color .2s,border-color .2s,background .2s;
+}
+.mobile-menu-links a:hover,.mobile-menu-links a:active{
+  color:var(--orange);
+  border-left-color:var(--orange);
+  background:rgba(232,96,28,0.05);
+}
+
+
+section{padding:140px 60px 96px;max-width:1120px;margin:0 auto}
+.section-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:500;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--orange);margin-bottom:16px;
+}
+.section-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--orange)}
+.section-title{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:clamp(32px,4vw,48px);color:var(--white);
+  line-height:1.1;letter-spacing:-1px;margin-bottom:16px;
+}
+.section-subtitle{font-size:15px;color:var(--muted);max-width:640px;line-height:1.7;margin-bottom:44px}
+
+/* ── SKILL CARD, cloned ─────────────────── */
+.skill-category{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:40px;
+  transition:border-color .3s,transform .3s;
+}
+.skill-category:hover{border-color:var(--border2);transform:translateY(-4px)}
+.skill-category + .skill-category{margin-top:36px}
+.span-all{grid-column:1/-1}
+.skill-cat-icon{
+  width:52px;height:52px;
+  background:rgba(232,96,28,0.1);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--orange);
+  margin-bottom:18px;
+  padding:12px;
+}
+.skill-cat-icon svg{width:100%;height:100%;display:block}
+.skill-cat-title{
+  font-family:'Syne',sans-serif;
+  font-weight:700;font-size:clamp(24px,3vw,32px);
+  color:var(--white);margin-bottom:8px;line-height:1.15;
+}
+.card-kicker{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+.card-kicker strong{color:var(--orange);font-weight:500}
+
+.skill-bar-item{margin-bottom:14px}
+.skill-bar-label{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--light);margin-bottom:5px}
+.skill-bar-label span{color:var(--muted);font-size:12px;text-align:right;white-space:nowrap}
+.bar-track{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:2px}
+.bar-fill.gold{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.bar-fill.steel{background:linear-gradient(90deg,#4A7A9B,#6BA3C8)}
+
+/* Live-reference groups inside the one card */
+.card-groups{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+.group-label{
+  font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--orange);margin-bottom:12px;
+  padding-bottom:8px;border-bottom:1px solid var(--border);
+}
+.group-label.gold{color:var(--gold2)}
+.group-label.steel{color:var(--steel)}
+ul.facts{list-style:none}
+ul.facts li{
+  position:relative;padding-left:18px;margin-bottom:9px;
+  font-size:15px;color:var(--light);line-height:1.55;
+}
+ul.facts li::before{
+  content:'';position:absolute;left:0;top:9px;
+  width:8px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,var(--orange),var(--orange2));
+}
+ul.facts li strong{color:var(--white);font-weight:500}
+ul.facts.gold li::before{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+ul.facts.steel li::before{background:linear-gradient(90deg,#4A7A9B,#6BA3C8)}
+
+/* Bottom demand question */
+.demand{
+  margin-top:32px;padding:26px 28px;
+  background:var(--card2);
+  border:1px solid var(--border2);
+  border-left:3px solid var(--orange);
+  border-radius:12px;
+}
+.demand .group-label{border-bottom:none;padding-bottom:0;margin-bottom:10px}
+.demand-question{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:clamp(18px,2.4vw,23px);color:var(--white);
+  line-height:1.35;margin-bottom:16px;
+}
+.demand ul.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.demand .not-proven{color:var(--orange2);font-weight:500}
+
+.not-proven{color:var(--orange2);font-weight:500}
+ul.facts a{color:var(--orange2);text-decoration:none}
+ul.facts a:hover{text-decoration:underline}
+/* ── FOOTER ────────────────────────────── */
+footer{
+  background:var(--dark);
+  border-top:1px solid var(--border);
+  padding:24px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-left{font-size:13px;color:var(--muted)}
+.footer-right{
+  font-size:11px;color:var(--muted);
+  letter-spacing:1px;text-transform:uppercase;
+}
+.footer-right span{color:var(--orange)}
+.footer-social{display:flex;gap:20px}
+.footer-social a{
+  font-size:11px;color:var(--muted);text-decoration:none;
+  letter-spacing:1px;text-transform:uppercase;transition:color .2s;
+}
+.footer-social a:hover{color:var(--orange)}
+
+
+@media(max-width:760px){
+  section{padding:116px 20px 72px}
+  .skill-category{padding:26px 22px}
+  .card-groups{grid-template-columns:1fr;gap:24px}
+  .demand{padding:22px 20px}
+  .demand ul.facts{grid-template-columns:1fr}
+}
+
+@media(max-width:900px){
+  nav{padding:16px 24px}
+  nav.scrolled{padding:12px 24px}
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+  .nav-cta{padding:7px 14px;font-size:11px;letter-spacing:0.8px}
+  footer{padding:20px 24px;flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:140px 24px 80px}
+.eyebrow{color:var(--orange);letter-spacing:2px;text-transform:uppercase;font-size:12px;font-weight:700}
+h1{font-family:Syne,sans-serif;font-size:clamp(38px,6vw,68px);line-height:1.02;color:var(--white);margin:14px 0}
+h2{font-family:Syne,sans-serif;font-size:clamp(26px,4vw,38px);color:var(--white);margin:10px 0 14px}
+h3{font-family:Syne,sans-serif;color:var(--white);margin:0 0 8px}
+.lede{font-size:19px;color:var(--light);max-width:820px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.pill{border:1px solid var(--border2);border-radius:999px;padding:7px 14px;color:var(--light);font-size:13px}
+.pill b{color:var(--orange2)}
+section.story{padding:54px 0;border-top:1px solid var(--border)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px}
+.card p,.card li{color:var(--text)}
+ul{padding-left:20px} li{margin:6px 0}
+.stat{font-family:Syne,sans-serif;font-size:34px;color:var(--orange2);font-weight:800}
+.timeline{border-left:2px solid var(--border2);margin:24px 0 0 8px;padding-left:26px}
+.timeline div{position:relative;padding:0 0 24px}
+.timeline div:before{content:"";position:absolute;left:-34px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--orange)}
+.when{color:var(--gold2);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:12px}
+table{width:100%;border-collapse:collapse;margin-top:18px;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--orange2);font-family:Syne,sans-serif}
+a{color:var(--orange2)}
+.callout{background:linear-gradient(135deg,var(--card2),var(--card));border:1px solid var(--border2);border-radius:18px;padding:26px;margin-top:22px}
+.check li{list-style:none}.check{padding-left:0}.check li:before{content:"☐ ";color:var(--orange)}
+@media(max-width:760px){.wrap{padding:116px 18px 60px}}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════ -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo" aria-label="Brandon Guzzardo — Home"><img src="images/brand-logo.png" alt="Brandon Guzzardo"></a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#ai-advantage">AI Edge</a></li>
+    <li class="has-dropdown">
+      <button class="dropdown-toggle" aria-expanded="false">Portfolio of Work <span class="caret">▾</span></button>
+      <ul class="dropdown-menu">
+        <li><span class="dm-label">Case Studies</span></li>
+        <li><a href="unzipped-live.html">Unzipped Live <span class="dm-status live">Live</span></a></li>
+        <li><a href="gorilla-marketing.html">Gorilla Marketing <span class="dm-status live">Live</span></a></li>
+        <li><a href="coming-soon.html?brand=bizy-bz">Bizy Bz Buzzar <span class="dm-status soon">Soon</span></a></li>
+        <li><a href="coming-soon.html?brand=blueprint">Blueprint Branding <span class="dm-status soon">Soon</span></a></li>
+        <li><a href="coming-soon.html?brand=roam-fetch">Roam &amp; Fetch <span class="dm-status soon">Soon</span></a></li>
+        <li class="dm-divider"></li>
+        <li><a href="portfolio.html">View All →</a></li>
+      </ul>
+    </li>
+  </ul>
+  <a href="index.html#contact" class="nav-cta">Let's Talk</a>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ MOBILE MENU PANEL ════════════════════ -->
+<div class="mobile-menu" id="mobile-menu">
+  <ul class="mobile-menu-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#ai-advantage">AI Edge</a></li>
+    <li><span class="mm-section">Portfolio of Work</span></li>
+    <li><a class="mm-sub" href="unzipped-live.html">Unzipped Live</a></li>
+    <li><a class="mm-sub" href="gorilla-marketing.html">Gorilla Marketing</a></li>
+    <li><a class="mm-sub" href="coming-soon.html?brand=bizy-bz">Bizy Bz Buzzar</a></li>
+    <li><a class="mm-sub" href="coming-soon.html?brand=blueprint">Blueprint Branding</a></li>
+    <li><a class="mm-sub" href="coming-soon.html?brand=roam-fetch">Roam &amp; Fetch</a></li>
+    <li><a class="mm-sub" href="portfolio.html">View All →</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</div>
+
+
+
+
+<main class="wrap">
+<p class="eyebrow">Hidden Deal Storage · Team Reference · Updated Dec 28, 2026</p>
+<h1>Vogtle RV Park:<br>The Deal Story</h1>
+<p class="lede">A 33-site workforce RV park one mile from Plant Vogtle that the conventional broker system could not move for four years — and what opened up once we went around the broker and talked to the owner.</p>
+<div class="pills">
+<span class="pill"><b>Status</b> Direct negotiation opens Jan 1, 2027</span>
+<span class="pill"><b>Next step</b> Team + Sylvia call Tue Jan 5, 2027 · 7:30pm ET</span>
+<span class="pill"><b>Target</b> Closed by end of March 2027</span>
+<span class="pill"><b>Guide</b> <a href="vogtle-deal-guide.html">Flash-card prep</a></span>
+</div>
+<div class="callout"><h3>How to use this page</h3><p>This is the storage file for the whole deal: story, numbers, paper, gaps, and update log in one place. The flash-card guide is for live calls. This page is the detail underneath it, kept current as Sylvia's paper lands. Hidden and unlisted while the deal is live; a public portfolio version gets written from this record only after closing and with permission.</p></div>
+
+<section class="story"><p class="eyebrow">The Park</p><h2>Then till now</h2>
+<p>Vogtle RV Park, 6581 River Rd, Waynesboro, GA. Thirty-three full-hookup sites on about 4.2 acres (parcels 114-007A/B), built 2015, average site about 40×78, laundry and fiber on site, utilities included, no bathhouse, gravel pads, no awnings. About one mile from Plant Vogtle and roughly 30 miles from the Augusta market, with permanent plant staff, outage crews, Savannah River Site, and Augusta demand underneath it.</p>
+<p>Sylvia runs it seasonally, October to March, for workforce guests, and has for 6+ years. Online presence is limited, no paid marketing, no booking engine — reservations run through a phone link. That digital neglect is the opportunity: a higher-end long-term workforce park priced under the market and largely invisible online.</p>
+<div class="grid">
+<div class="card"><div class="stat">33</div><p>Full-hookup sites, about 7.88 sites per acre</p></div>
+<div class="card"><div class="stat">$450 / $550</div><p>Sylvia's June 2026 founding-resident flyer rates</p></div>
+<div class="card"><div class="stat">Oct–Mar</div><p>Current seasonal operation, 6+ years</p></div>
+<div class="card"><div class="stat">80%+</div><p>Year-round occupancy question the upside hinges on — not yet proven</p></div>
+</div></section>
+
+<section class="story"><p class="eyebrow">Timeline</p><h2>Four years of conventional. One direct conversation.</h2>
+<div class="timeline">
+<div><p class="when">Sep 2022</p><h3>Matthews lists at $1,904,769</h3><p>The first conventional attempt, priced on a story the paper never supported.</p></div>
+<div><p class="when">2019–2023 · The books</p><h3>Real revenue, construction era</h3><p>Sales of $214,607 (2019), $228,173 (2020), $202,158 (2021 YTD), $175,962 (2022 YTD), $57,982 (2023 YTD). Peak years ran near full during Plant Vogtle Units 3/4 construction.</p></div>
+<div><p class="when">Feb 2026</p><h3>Matthews again: $855,000, marketed 100% vacant</h3><p>A running seasonal park described as empty.</p></div>
+<div><p class="when">Jun 2026</p><h3>Sylvia relaunches it herself</h3><p>New-management flyer, founding residents, August 1 opening at $450 / $550. The owner doing the broker's job.</p></div>
+<div><p class="when">Oct–Dec 2026</p><h3>Marcus &amp; Millichap, auction Nov 30–Dec 2</h3><p>Starting bid $150,000. Broker Mitch Presas tells us: closed three years, no books, no carry.</p></div>
+<div><p class="when">Dec 18, 2026</p><h3>We go around the broker</h3><p>Brandon speaks directly with owner Sylvia Williams. The park is operating, she is open to creative financing, and she would rather get $500,000. She sells because her cleaning business is booming and she has no time — not because she is desperate.</p></div>
+<div><p class="when">Dec 21, 2026</p><h3>The books surface; the team validates</h3><p>Mitch sends an ungated document link with real 2019–2023 books. Michele Bastone's team confirms Vogtle is the first outside-team deal all three want to move on, and wants it closed by end of March 2027.</p></div>
+<div><p class="when">Dec 28, 2026</p><h3>Call locked</h3><p>Sylvia picks Tuesday. Michele locks 7:30pm ET, January 5, 2027, Google Meet, Brandon hosting.</p></div>
+<div><p class="when">Dec 31, 2026 → Jan 1, 2027</p><h3>Broker contract ends</h3><p>Direct negotiation opens. Nobody asks Sylvia to breach anything; we simply wait for the contract to expire.</p></div>
+<div><p class="when">Jan 5, 2027 · Q1 2027</p><h3>Team + Sylvia call, then close</h3><p>Goal: agreement in principle, paper review, term sheet, attorney/title/servicing, closed by end of March 2027.</p></div>
+</div></section>
+
+<section class="story"><p class="eyebrow">The Seller</p><h2>Sylvia Williams, and the business eating her time</h2>
+<p>Sylvia owns the park with her husband Stephen. Their other business, Nationwide Carpet Cleaning, is family-owned since 2001 in Palm Beach County, Florida — Stephen is president of the Florida corporation filed in 2002, Sylvia is the face and a large driving force. The name itself says expansion beyond Florida was the intention from the start, and they understood the name mattered.</p>
+<p>That expansion is now real: Evans, Martinez, Augusta, Grovetown, and North Augusta in Georgia, plus a house-cleaning line hiring contractors at $16–$20. Reputation is the engine — Google 5.0 with 50+ reviews, Yelp 4.9, ranked #1 carpet cleaning in Jupiter, FL by BusinessRate in December 2026 — driven by local SEO city pages, reviews, and effective organic posting. No paid ads found yet. Marketing is in-house and AI-assisted (Claude tools live on their site, likely other AIs), no agency, bootstrapped by a core team with no professional planner — which is most likely why the expansion has her overwhelmed.</p>
+<div class="callout"><h3>What that tells us</h3><p>They understand running and building a brand, so they have the skills to make the park good. Selling is purely a time-and-attention business decision while they grow the cleaning company. Clean, simple, handled terms land. Complicated will not.</p>
+<p><a href="https://nationwidecarpetcleaning.com/">Florida site</a> · <a href="https://www.nationwidecarpetcleaningga.com/">Georgia site</a> · Facebook NCCofJupiter · Instagram @nationwide_carpet_cleaning</p></div>
+<p>Family questions for the call, warmly and by name: when she moved to Florida, how the cleaning business started and took off, Stephen and when they married, their son Hunter and how old he is now, and what trying to sell this park since 2022 has been like.</p></section>
+
+<section class="story"><p class="eyebrow">The Numbers</p><h2>Where it sits, and what the competition does</h2>
+<table><tr><th>Year</th><th>Sales (Mitch packet P&amp;L)</th><th>Note</th></tr>
+<tr><td>2019</td><td>$214,607</td><td>Construction era, near full</td></tr>
+<tr><td>2020</td><td>$228,173</td><td>Peak year</td></tr>
+<tr><td>2021 YTD</td><td>$202,158</td><td></td></tr>
+<tr><td>2022 YTD</td><td>$175,962</td><td>Units 3/4 construction winding down</td></tr>
+<tr><td>2023 YTD</td><td>$57,982</td><td>Packet says closed June 2023; Sylvia says seasonal operation continued</td></tr></table>
+<p style="margin-top:16px">Profit in the packet carries no labor, management, or reserves, so it is not normalized NOI. Normalizing $40k–$60k leaves roughly $80k–$130k on $175k–$215k revenue — strong at a $400k–$500k price. Competition: Tiny Woods around $600–$650 at roughly 70% occupancy. Sylvia is priced under market and invisible online, the easiest kind of upside there is. Current occupancy and current income still need Sylvia's paper to confirm.</p></section>
+
+<section class="story"><p class="eyebrow">Mitch vs. Reality</p><h2>What we wrestled out, what we found</h2>
+<table><tr><th>What Mitch said</th><th>What reality is</th></tr>
+<tr><td>Closed three years</td><td>Operating Oct–Mar for 6+ years, live reservations</td></tr>
+<tr><td>No books</td><td>Real 2019–2023 books in an ungated SharePoint folder, sent Dec 21</td></tr>
+<tr><td>No carry; soft cash near $375k vs her $400k floor</td><td>Completely open to creative financing; would rather get $500k</td></tr>
+<tr><td>Packet: closed since June 2023</td><td>Contradicts Sylvia's account; no septic, power, current permit, or dated water approval in the packet</td></tr></table>
+<p style="margin-top:16px">Four years of brokers and the conventional system left this park sitting. That is the leverage, stated kindly: a direct contract that works for everybody across the board beats another round of the system that already failed her.</p></section>
+
+<section class="story"><p class="eyebrow">Deal Shape</p><h2>Options tied to her decisions</h2>
+<div class="grid">
+<div class="card"><h3>Opening shape</h3><ul><li>$400,000 price, 100% owner financing</li><li>3% interest, $2,000/mo starting 48 hours after closing</li><li>Balloon on refinance at 36 months: about $362,379</li><li>$72,000 paid over 36 months ($37,621 principal, $34,379 interest)</li></ul></div>
+<div class="card"><h3>Her kicker</h3><ul><li>5% of park profits (NOI after management and reserves)</li><li>Paid quarterly with statements, full transparency</li><li>No responsibilities tied to it</li><li>Buyout option within 10 years; her portion ends at her death</li></ul></div>
+<div class="card"><h3>Negotiation room</h3><ul><li>Payment $3k–$4k trades for a longer balloon</li><li>Price toward $450k trades for a lower buyout</li><li>Rate 4–5% trades for a cleaner profit definition</li><li>Nothing moves alone; every trade buys something back</li></ul></div>
+</div>
+<p style="margin-top:16px">Context: Brandon's earlier $5,000/mo illustration was explanation only, not agreed terms, and she liked the shape. She would rather get $500,000. Monthly income, no management, she wins when the park wins.</p></section>
+
+<section class="story"><p class="eyebrow">The Upside, In Stages</p><h2>Easiest first, park never closes</h2>
+<div class="grid">
+<div class="card"><h3>Stage 1 · Brand and basics</h3><p>Brand cleanup consistent across every platform, new site with online booking, automated social campaign priming the algorithms before paid ads. Mow, office and laundry cleanup, road signage, every customer-facing space.</p></div>
+<div class="card"><h3>Stage 2 · Physical upgrades</h3><p>Concrete pads replacing gravel and awnings, phased premium sites first, cash flow funding the next phase.</p></div>
+<div class="card"><h3>Stage 3 · Amenities and sites</h3><p>Onsite bathhouse, common room / clubhouse, and additional sites if the property allows — the 2014 water plan was sized for 44 units against 33 marketed.</p></div>
+<div class="card"><h3>Stage 4 · Family touches</h3><p>Dog park and small play area for guests with pups and kids. Cheap to build, a retention play for long-term workforce families.</p></div>
+</div>
+<p style="margin-top:16px">Endgame: year-round operation at 80%+ if demand proves out, rate growth toward and past competition, value pull on the whole asset.</p></section>
+
+<section class="story"><p class="eyebrow">Gaps and Paper</p><h2>What has to be true to close</h2>
+<ul class="check">
+<li>Sylvia's questionnaire and documents: current occupancy, current income, proof of operation</li>
+<li>Permits and inspections: septic, power/pedestals, dated water approval</li>
+<li>Title and liens, insurance</li>
+<li>Refinance feasibility and appraisal path for the 36-month balloon</li>
+<li>Profit definition and buyout formula, in writing</li>
+<li>Attorney, title company, loan servicing</li>
+<li>Team capital and Stage 1 reserves</li>
+</ul>
+<h3 style="margin-top:24px">Documents index</h3>
+<ul>
+<li><a href="https://drive.google.com/drive/folders/1Wcx85JzoLvX_XtSHR6LjE6Z0eh5d2Zl4">Mitch packet, Drive folder (Dec 21, 2026)</a> — offering memorandum, 2019–2023 P&amp;L, water, site, sanitary, and grading plans</li>
+<li><a href="vogtle-deal-guide.html">Flash-card deal guide</a> — live call reference</li>
+<li>Seller questionnaire: hidden form link shared with Sylvia Dec 18; submission pending as of Dec 28</li>
+</ul></section>
+
+<section class="story"><p class="eyebrow">Links Hub</p><h2>Every link, one place</h2>
+<div class="grid">
+<div class="card"><h3>The Park</h3><ul>
+<li><a href="https://vogtlervpark.com/" target="_blank" rel="noopener">Vogtle RV Park website</a></li>
+<li><a href="https://vogtlervpark.com/book" target="_blank" rel="noopener">Park booking page</a></li>
+<li><a href="https://www.facebook.com/PlantVogtleRVPark" target="_blank" rel="noopener">Park on Facebook</a></li>
+</ul></div>
+<div class="card"><h3>Nationwide Carpet Cleaning</h3><ul>
+<li><a href="https://nationwidecarpetcleaning.com/" target="_blank" rel="noopener">Florida site</a></li>
+<li><a href="https://www.nationwidecarpetcleaningga.com/" target="_blank" rel="noopener">Georgia site</a></li>
+<li><a href="https://www.facebook.com/NCCofJupiter" target="_blank" rel="noopener">Facebook · NCCofJupiter</a></li>
+<li><a href="https://www.instagram.com/nationwide_carpet_cleaning/" target="_blank" rel="noopener">Instagram · @nationwide_carpet_cleaning</a></li>
+<li><a href="https://www.yelp.com/biz/nationwide-carpet-cleaning-jupiter" target="_blank" rel="noopener">Yelp · Jupiter, FL</a></li>
+</ul></div>
+<div class="card"><h3>Deal Documents</h3><ul>
+<li><a href="https://drive.google.com/drive/folders/1Wcx85JzoLvX_XtSHR6LjE6Z0eh5d2Zl4" target="_blank" rel="noopener">Mitch packet · Drive folder (Dec 21, 2026)</a></li>
+<li>01 Offering Memorandum (27 pages)</li>
+<li>02 P&amp;L 2019–2023 (spreadsheet)</li>
+<li>03 Water system document</li>
+<li>04 Site layout plan</li>
+<li>05 Sanitary layout plan</li>
+<li>06 Grading plan</li>
+<li>Complete packet zip (17.1 MB)</li>
+</ul></div>
+<div class="card"><h3>Our Pages</h3><ul>
+<li><a href="vogtle-deal-guide.html">Flash-card deal guide</a> — live call reference</li>
+<li><a href="park-story-form.html">Seller questionnaire</a> — hidden form, link shared with Sylvia only</li>
+</ul></div>
+</div></section>
+
+<section class="story"><p class="eyebrow">Update Log</p><h2>Newest first</h2>
+<div class="timeline">
+<div><p class="when">Dec 28, 2026</p><p>Jan 5, 7:30pm ET call locked with Michele's team and Sylvia; Google Meet invite sent. Flash-card guide built and pushed live hidden. This story page created as the deal storage file. Nationwide Carpet Cleaning research completed: reputation engine, in-house AI-assisted marketing, bootstrapped Georgia expansion.</p></div>
+<div><p class="when">Dec 22, 2026</p><p>Mitch calls about an offer; told most likely none until after the holidays. Sylvia working through the questionnaire form. Michele narrows the call to Jan 5 or 7 evenings; Sylvia checking against Stephen's schedule.</p></div>
+<div><p class="when">Dec 21, 2026</p><p>Michele validation call: Vogtle is the first outside-team deal all three want; 3–6 parks wanted in 2027; Vogtle closed by end of March. Mitch's ungated document link arrives with real books contradicting his story.</p></div>
+<div><p class="when">Dec 18, 2026</p><p>Direct Sylvia breakthrough. Hidden seller questionnaire live and sent to her. Michele team updated.</p></div>
+</div>
+<div class="callout"><h3>Next: Tuesday, January 5, 2027 · 7:30pm ET</h3><p>Brandon hosts and hands off, Michele leads, rapport and pain first, agreement in principle as the goal without pressure. Then paper review, term sheet, attorney, title, servicing — closed by end of March 2027.</p></div>
+</section>
+</main>
+<footer>
+  <div class="footer-left">© 2026 Brandon Guzzardo</div>
+  <div class="footer-social">
+    <a href="https://www.facebook.com/profile.php?id=100000870251566" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.linkedin.com/in/brandon-guzzardo-a50151447" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.instagram.com/brandonguzzardo" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <div class="footer-right">Built with <span>AI</span> · Designed with Intent</div>
+</footer>
+
+
+<script>
+/* ── SCROLL NAV ──────────────────────────── */
+window.addEventListener('scroll',function(){
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+/* ── NAV DROPDOWN TOGGLE (desktop) ───────── */
+(function(){
+  document.querySelectorAll('.has-dropdown').forEach(li=>{
+    const btn=li.querySelector('.dropdown-toggle');
+    if(!btn)return;
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      document.querySelectorAll('.has-dropdown.open').forEach(other=>{
+        if(other!==li)other.classList.remove('open');
+      });
+      const opened=li.classList.toggle('open');
+      btn.setAttribute('aria-expanded',opened?'true':'false');
+    });
+  });
+  document.addEventListener('click',function(){
+    document.querySelectorAll('.has-dropdown.open').forEach(li=>{
+      li.classList.remove('open');
+      const btn=li.querySelector('.dropdown-toggle');
+      if(btn)btn.setAttribute('aria-expanded','false');
+    });
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      document.querySelectorAll('.has-dropdown.open').forEach(li=>{
+        li.classList.remove('open');
+        const btn=li.querySelector('.dropdown-toggle');
+        if(btn)btn.setAttribute('aria-expanded','false');
+      });
+    }
+  });
+})();
+
+/* ── MOBILE MENU TOGGLE ──────────────────── */
+(function(){
+  const toggle=document.getElementById('nav-toggle');
+  const menu=document.getElementById('mobile-menu');
+  if(!toggle||!menu)return;
+  function close(){
+    toggle.classList.remove('active');
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+    document.body.style.overflow='';
+  }
+  toggle.addEventListener('click',function(){
+    const isOpen=menu.classList.toggle('open');
+    toggle.classList.toggle('active',isOpen);
+    toggle.setAttribute('aria-expanded',isOpen?'true':'false');
+    document.body.style.overflow=isOpen?'hidden':'';
+  });
+  // Close menu when any link is tapped
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+  // Close menu on resize to desktop
+  window.addEventListener('resize',function(){
+    if(window.innerWidth>900&&menu.classList.contains('open'))close();
+  });
+  // Close on Escape
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&menu.classList.contains('open'))close();
+  });
+})();
+
+</script>
+</body>
+</html>
