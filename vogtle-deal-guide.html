@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vogtle Guide — Brandon Guzzardo</title>
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+/* Cloned from brandonguzzardo.com index.html: variables (line ~51),
+   section shared styles (~367), skills cards (~471-545).
+   Adapted only for one large live-reference card. */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#080E1A;
+  --dark:#0D1623;
+  --card:#111C2D;
+  --card2:#162035;
+  --orange:#E8601C;
+  --orange2:#F07030;
+  --gold:#C49A2A;
+  --gold2:#DDB94A;
+  --steel:#6B8AA8;
+  --light:#B8CDD8;
+  --white:#F0F4F8;
+  --text:#D0DCE8;
+  --muted:#7A92A8;
+  --border:rgba(108,160,200,0.15);
+  --border2:rgba(232,96,28,0.25);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px}
+
+/* Header, following park-story-form.html precedent */
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 60px;background:rgba(8,14,26,.85);border-bottom:1px solid var(--border)}
+.nav-name{text-decoration:none;font-family:'Syne',sans-serif;font-weight:800;color:var(--white);letter-spacing:.04em;white-space:nowrap}
+.nav-name span{color:var(--orange)}
+.nav-tag{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-align:right}
+
+section{padding:64px 60px 96px;max-width:1120px;margin:0 auto}
+.section-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;font-weight:500;
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--orange);margin-bottom:16px;
+}
+.section-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--orange)}
+.section-title{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:clamp(32px,4vw,48px);color:var(--white);
+  line-height:1.1;letter-spacing:-1px;margin-bottom:16px;
+}
+.section-subtitle{font-size:15px;color:var(--muted);max-width:640px;line-height:1.7;margin-bottom:44px}
+
+/* ── SKILL CARD, cloned ─────────────────── */
+.skill-category{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:40px;
+  transition:border-color .3s,transform .3s;
+}
+.skill-category:hover{border-color:var(--border2);transform:translateY(-4px)}
+.skill-category + .skill-category{margin-top:36px}
+.span-all{grid-column:1/-1}
+.skill-cat-icon{
+  width:52px;height:52px;
+  background:rgba(232,96,28,0.1);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--orange);
+  margin-bottom:18px;
+  padding:12px;
+}
+.skill-cat-icon svg{width:100%;height:100%;display:block}
+.skill-cat-title{
+  font-family:'Syne',sans-serif;
+  font-weight:700;font-size:clamp(24px,3vw,32px);
+  color:var(--white);margin-bottom:8px;line-height:1.15;
+}
+.card-kicker{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+.card-kicker strong{color:var(--orange);font-weight:500}
+
+.skill-bar-item{margin-bottom:14px}
+.skill-bar-label{display:flex;justify-content:space-between;gap:16px;font-size:14px;color:var(--light);margin-bottom:5px}
+.skill-bar-label span{color:var(--muted);font-size:12px;text-align:right;white-space:nowrap}
+.bar-track{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange2));border-radius:2px}
+.bar-fill.gold{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.bar-fill.steel{background:linear-gradient(90deg,#4A7A9B,#6BA3C8)}
+
+/* Live-reference groups inside the one card */
+.card-groups{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+.group-label{
+  font-size:10px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--orange);margin-bottom:12px;
+  padding-bottom:8px;border-bottom:1px solid var(--border);
+}
+.group-label.gold{color:var(--gold2)}
+.group-label.steel{color:var(--steel)}
+ul.facts{list-style:none}
+ul.facts li{
+  position:relative;padding-left:18px;margin-bottom:9px;
+  font-size:15px;color:var(--light);line-height:1.55;
+}
+ul.facts li::before{
+  content:'';position:absolute;left:0;top:9px;
+  width:8px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,var(--orange),var(--orange2));
+}
+ul.facts li strong{color:var(--white);font-weight:500}
+ul.facts.gold li::before{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+ul.facts.steel li::before{background:linear-gradient(90deg,#4A7A9B,#6BA3C8)}
+
+/* Bottom demand question */
+.demand{
+  margin-top:32px;padding:26px 28px;
+  background:var(--card2);
+  border:1px solid var(--border2);
+  border-left:3px solid var(--orange);
+  border-radius:12px;
+}
+.demand .group-label{border-bottom:none;padding-bottom:0;margin-bottom:10px}
+.demand-question{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:clamp(18px,2.4vw,23px);color:var(--white);
+  line-height:1.35;margin-bottom:16px;
+}
+.demand ul.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.demand .not-proven{color:var(--orange2);font-weight:500}
+
+.not-proven{color:var(--orange2);font-weight:500}
+ul.facts a{color:var(--orange2);text-decoration:none}
+ul.facts a:hover{text-decoration:underline}
+footer{background:var(--dark);border-top:1px solid var(--border);padding:24px 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--orange)}
+
+@media(max-width:760px){
+  nav{padding:16px 24px}
+  .nav-tag{display:none}
+  section{padding:44px 20px 72px}
+  .skill-category{padding:26px 22px}
+  .card-groups{grid-template-columns:1fr;gap:24px}
+  .demand{padding:22px 20px}
+  .demand ul.facts{grid-template-columns:1fr}
+  footer{padding:20px 24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="https://www.brandonguzzardo.com/">BRANDON <span>GUZZARDO</span></a>
+  <div class="nav-tag">Brand Strategist &amp; Designer · Amplified by AI</div>
+</nav>
+
+<section>
+  <div class="section-eyebrow">Vogtle Guide</div>
+  <h1 class="section-title">Quick Reference</h1>
+  <p class="section-subtitle">One card at a time, built to scan live during the conversation.</p>
+
+  <!-- Card 1 of 8 -->
+  <article class="skill-category">
+    <div class="skill-cat-icon" aria-hidden="true">
+      <!-- Map pin line icon, same stroke style as site skill icons -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8"/></svg>
+    </div>
+    <h2 class="skill-cat-title">The Park: Then till now</h2>
+    <div class="card-kicker"><strong>Card 1</strong> · Vogtle RV Park · Waynesboro, GA</div>
+
+    <div class="card-groups">
+      <div>
+        <div class="group-label">The Basics</div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Full-hookup sites<span>33</span></div><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Land<span>About 4.2 acres</span></div><div class="bar-track"><div class="bar-fill" style="width:58%"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Built<span>2015</span></div><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Plant Vogtle<span>About 1 mile</span></div><div class="bar-track"><div class="bar-fill" style="width:94%"></div></div></div>
+        <ul class="facts" style="margin-top:16px">
+          <li><strong>6581 River Rd</strong>, Waynesboro, GA</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label gold">How It Runs Today</div>
+        <ul class="facts gold">
+          <li>Runs <strong>October to March</strong>, seasonal workforce</li>
+          <li>Run that way <strong>6+ years</strong>, per Sylvia</li>
+          <li><strong>$550/mo</strong> 30-amp · <strong>$650/mo</strong> 50-amp</li>
+          <li>Full gross roughly <strong>$218k–$257k/yr</strong> at those rates</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label steel">Amenities</div>
+        <ul class="facts steel">
+          <li>Laundry on site</li>
+          <li>Fiber internet</li>
+          <li>Electric, water, and sewer included</li>
+          <li>No bathhouse</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label">Condition Today</div>
+        <ul class="facts">
+          <li>No awnings</li>
+          <li>Limited online presence</li>
+          <li>No paid marketing found</li>
+          <li>No online booking engine, reserve button is a phone link</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="demand">
+      <div class="group-label">The Demand Question</div>
+      <p class="demand-question">Can area demand run it full-time, year-round at 80%+ occupancy, and can improvements raise rates enough to pull value?</p>
+      <ul class="facts">
+        <li>Permanent plant staff, plus outage crews</li>
+        <li>Savannah River Site and Augusta draw</li>
+        <li>Tiny Woods comp: <strong>$600–650</strong> at about <strong>70%</strong></li>
+        <li>Higher-end long-term positioning, not luxury</li>
+        <li>Rate headroom earned through improvements and marketing</li>
+        <li><span class="not-proven">80% is not proven.</span> Current occupancy proof is still a gap</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Card 2 of 8 -->
+  <article class="skill-category">
+    <div class="skill-cat-icon" aria-hidden="true">
+      <!-- Person with heart line icon, same stroke style as site skill icons -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="7" r="3.2"/><path d="M3.5 20c.8-3.4 3.2-5 6.5-5 1.5 0 2.8.3 3.9 1"/><path d="M17.2 20.2s-2.7-1.7-2.7-3.5c0-.9.7-1.6 1.5-1.6.5 0 1 .3 1.2.7.2-.4.7-.7 1.2-.7.8 0 1.5.7 1.5 1.6 0 1.8-2.7 3.5-2.7 3.5z"/></svg>
+    </div>
+    <h2 class="skill-cat-title">Her Story</h2>
+    <div class="card-kicker"><strong>Card 2</strong> · Sylvia Williams · Owner, Vogtle RV Park</div>
+
+    <div class="card-groups">
+      <div>
+        <div class="group-label">Who She Is</div>
+        <ul class="facts">
+          <li><strong>Sylvia Williams</strong>, owner of Vogtle RV Park</li>
+          <li>Husband: <strong>Stephen</strong></li>
+          <li>Owner, <strong>Nationwide Carpet Cleaning</strong></li>
+          <li>Family-owned since <strong>2001</strong>, Palm Beach County, FL</li>
+          <li>Business booming, now expanding into Georgia</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label gold">Why She Is Selling</div>
+        <ul class="facts gold">
+          <li>Cleaning business demands all her time</li>
+          <li><strong>No time, not desperate</strong></li>
+          <li>Wants the park to do well</li>
+          <li>Open to <strong>creative financing</strong></li>
+          <li>Would rather get <strong>$500k</strong></li>
+        </ul>
+      </div>
+
+      <div class="span-all">
+        <div class="group-label steel">The Sale Struggle: Timeline</div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Sep 2022 · Matthews listing<span>$1,904,769</span></div><div class="bar-track"><div class="bar-fill steel" style="width:100%"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Feb 2026 · Matthews again, 100% vacant<span>$855,000</span></div><div class="bar-track"><div class="bar-fill steel" style="width:45%"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Jun 2026 · Self-relaunch, founding residents, Aug 1 opening<span>$450 / $550</span></div><div class="bar-track"><div class="bar-fill steel" style="width:28%"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Oct–Dec 2026 · Marcus &amp; Millichap auction, Nov 30–Dec 2<span>$150,000 starting bid</span></div><div class="bar-track"><div class="bar-fill steel" style="width:12%"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Dec 31, 2026 · Broker contract ends<span>Jan 1 direct</span></div><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="demand">
+      <div class="group-label">Questions to Ask Her</div>
+      <p class="demand-question">Let her tell the family story in her own words.</p>
+      <ul class="facts">
+        <li>When did you move to Florida?</li>
+        <li>How did the cleaning business start, and take off?</li>
+        <li>Tell us about Stephen. When did you marry?</li>
+        <li>Tell us about Hunter. How old is he now?</li>
+        <li>What has trying to move this park since 2022 been like?</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Card 3 of 8 -->
+  <article class="skill-category">
+    <div class="skill-cat-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.7 4.8L17.5 9.5l-4.8 1.7L11 16l-1.7-4.8L4.5 9.5l4.8-1.7z"/><path d="M18.5 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/><path d="M5 16.5l.7 2 2 .7-2 .7L5 22l-.7-2.1-2-.7 2-.7z"/></svg>
+    </div>
+    <h2 class="skill-cat-title">Her Other Business</h2>
+    <div class="card-kicker"><strong>Card 3</strong> · Nationwide Carpet Cleaning · Since 2001</div>
+
+    <div class="card-groups">
+      <div>
+        <div class="group-label">Who Runs It</div>
+        <ul class="facts">
+          <li>Family-owned since <strong>2001</strong>, Palm Beach County, FL</li>
+          <li><strong>Stephen</strong> is president of the Florida corporation</li>
+          <li><strong>Sylvia</strong> is the face and a large driving force</li>
+          <li>Now expanding into <strong>Georgia</strong>, plus house cleaning</li>
+          <li>Son <strong>Hunter</strong> already around the business</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label gold">Find Them</div>
+        <ul class="facts gold">
+          <li>Florida: <a href="https://nationwidecarpetcleaning.com/">nationwidecarpetcleaning.com</a></li>
+          <li>Georgia: <a href="https://www.nationwidecarpetcleaningga.com/">nationwidecarpetcleaningga.com</a></li>
+          <li>Facebook: <a href="https://www.facebook.com/NCCofJupiter">NCCofJupiter</a></li>
+          <li>Instagram: <a href="https://www.instagram.com/nationwide_carpet_cleaning/">@nationwide_carpet_cleaning</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label steel">Reputation</div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Google rating, 50+ reviews<span>5.0 ★</span></div><div class="bar-track"><div class="bar-fill steel" style="width:100%"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Yelp rating<span>4.9 ★</span></div><div class="bar-track"><div class="bar-fill steel" style="width:98%"></div></div></div>
+        <ul class="facts steel" style="margin-top:14px">
+          <li><strong>#1 carpet cleaning in Jupiter, FL</strong>, BusinessRate, Dec 2026</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label">How Traffic Comes In</div>
+        <ul class="facts">
+          <li><strong>Local SEO</strong>: city pages, blog, FAQ, free tools</li>
+          <li><strong>Reviews</strong> doing heavy lifting on Google and Yelp</li>
+          <li><strong>Organic reels</strong> and Shorts, posting constantly</li>
+          <li><strong>No paid ads found</strong> yet</li>
+          <li>Realtor, landlord, and snowbird angles</li>
+        </ul>
+      </div>
+
+      <div class="span-all">
+        <div class="group-label gold">Behind the Scenes</div>
+        <ul class="facts gold">
+          <li>No agency found. Marketing looks <strong>in-house and AI-assisted</strong></li>
+          <li>Free tools run on <strong>Claude</strong>, likely other AIs in the mix too</li>
+          <li>Bootstrapped expansion, no professional planner in sight</li>
+          <li>Branding gap: Georgia domain ending nobody caught, <span class="not-proven">hurting search</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="demand">
+      <div class="group-label">What This Tells Us</div>
+      <p class="demand-question">Strong online presence, solid branding, effective posting. They understand what it takes to build a brand.</p>
+      <ul class="facts">
+        <li>They have the skills to make the park good</li>
+        <li>Selling is purely <strong>time and attention</strong> for the cleaning business</li>
+        <li>The name <strong>Nationwide</strong> says expansion beyond Florida was the intent from the start</li>
+        <li>Clean, simple, handled terms will land. Complicated will not</li>
+      </ul>
+    </div>
+  </article>
+  <!-- Card 4 of 8 -->
+  <article class="skill-category">
+    <div class="skill-cat-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7"/><circle cx="8.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="12" cy="11.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="11.5" r=".6" fill="currentColor"/><circle cx="8.5" cy="15" r=".6" fill="currentColor"/><circle cx="12" cy="15" r=".6" fill="currentColor"/><circle cx="15.5" cy="15" r=".6" fill="currentColor"/><path d="M8.5 18.5h7"/></svg>
+    </div>
+    <h2 class="skill-cat-title">The Numbers</h2>
+    <div class="card-kicker"><strong>Card 4</strong> · Vogtle RV Park · Now, Competition, Upside in Stages</div>
+
+    <div class="card-groups">
+      <div>
+        <div class="group-label">Where It Sits Now</div>
+        <ul class="facts">
+          <li><strong>33 sites</strong>, seasonal <strong>October to March</strong></li>
+          <li>Sylvia flyer pricing: <strong>$450 / $550</strong></li>
+          <li>Books: <strong>$214,607</strong> in 2019</li>
+          <li>Books: <strong>$228,173</strong> in 2020</li>
+          <li>Books: <strong>$175,962</strong> in 2022</li>
+          <li>Profit <span class="not-proven">not normalized</span>, no labor or management in the books</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label gold">What the Competition Is Doing</div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Tiny Woods rate<span>$600–650</span></div><div class="bar-track"><div class="bar-fill gold" style="width:86%"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Tiny Woods occupancy<span>About 70%</span></div><div class="bar-track"><div class="bar-fill gold" style="width:70%"></div></div></div>
+        <ul class="facts gold" style="margin-top:14px">
+          <li>Sylvia priced <strong>under the market</strong> and invisible online</li>
+          <li>That gap is the easiest kind of upside there is</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label steel">Stage 1 · Brand and Basics</div>
+        <ul class="facts steel">
+          <li>Clean up park brand, consistent on every platform</li>
+          <li>Better site with <strong>online booking</strong></li>
+          <li>Automated social campaign, prime algorithms for paid ads</li>
+          <li>Mow, clean office and laundry, every customer space</li>
+          <li>Clean up road signage, basic infrastructure</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label">Stage 2 · Physical Upgrades</div>
+        <ul class="facts">
+          <li><strong>Concrete pads</strong> replacing gravel, in phases</li>
+          <li><strong>Awnings</strong>, premium sites first</li>
+          <li>Park never closes, cash flow funds the next phase</li>
+          <li>Charge more for upgraded sites, prove it, repeat</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label gold">Stage 3 · Amenities and Sites</div>
+        <ul class="facts gold">
+          <li>Onsite <strong>bathhouse</strong></li>
+          <li><strong>Common room / clubhouse</strong></li>
+          <li><strong>Additional sites</strong>, if the property allows</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label steel">Stage 4 · Family Touches</div>
+        <ul class="facts steel">
+          <li><strong>Dog park</strong> for guests with pups</li>
+          <li>Small <strong>play area</strong> for guests with kids</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="demand">
+      <div class="group-label">The Endgame</div>
+      <p class="demand-question">Year-round operation at 80%+ occupancy, rate growth toward and past the competition, value pull on the whole asset.</p>
+      <ul class="facts">
+        <li>Stage 1 math is solid, low cost and fast</li>
+        <li>Still need from Sylvia: <strong>current occupancy</strong></li>
+        <li>Still need from Sylvia: <strong>current income</strong></li>
+        <li>Still need from Sylvia: <strong>permits and inspections</strong></li>
+      </ul>
+    </div>
+  </article>
+  <!-- Card 5 of 8 -->
+  <article class="skill-category">
+    <div class="skill-cat-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 21h14"/><path d="M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.5 3.5 0 0 0 5 0z"/><path d="M19 6l-2.5 6a3.5 3.5 0 0 0 5 0z"/></svg>
+    </div>
+    <h2 class="skill-cat-title">Mitch vs. Reality</h2>
+    <div class="card-kicker"><strong>Card 5</strong> · What We Wrestled Out vs. What We Found</div>
+    <div class="card-groups">
+      <div>
+        <div class="group-label">What Mitch Said</div>
+        <ul class="facts">
+          <li>Park <strong>closed</strong> three years</li>
+          <li><strong>No books</strong> to share</li>
+          <li><strong>No carry</strong>, no creative terms</li>
+          <li>Soft cash signal near <strong>$375k</strong></li>
+        </ul>
+      </div>
+      <div>
+        <div class="group-label gold">What Reality Is</div>
+        <ul class="facts gold">
+          <li><strong>Operating</strong> October to March, 6+ years</li>
+          <li><strong>Real books</strong> exist, 2019 to 2023</li>
+          <li><strong>Open to creative</strong> financing</li>
+          <li>Would rather get <strong>$500k</strong>, upset with Mitch</li>
+          <li>Contract ends <strong>Dec 31, 2026</strong>, direct Jan 1</li>
+        </ul>
+      </div>
+      <div>
+        <div class="group-label steel">Packet Contradictions</div>
+        <ul class="facts steel">
+          <li>Paper says closed since <strong>June 2023</strong></li>
+          <li>Sylvia says seasonal, running, <strong>open</strong></li>
+          <li>Profit with no labor, management, reserves</li>
+          <li><span class="not-proven">Missing:</span> septic, power, current permit, dated water approval</li>
+        </ul>
+      </div>
+      <div>
+        <div class="group-label">Conventional System Troubles</div>
+        <ul class="facts">
+          <li>Matthews 2022: <strong>$1,904,769</strong>, no sale</li>
+          <li>Matthews Feb 2026: <strong>$855,000</strong>, 100% vacant</li>
+          <li>June 2026: Sylvia <strong>relaunched it herself</strong></li>
+          <li>Marcus &amp; Millichap auction: <strong>$150,000</strong> starting bid</li>
+        </ul>
+      </div>
+    </div>
+    <div class="demand">
+      <div class="group-label">The Leverage</div>
+      <p class="demand-question">Brokers and the conventional system have had four years. A direct contract that works for everyone is the clean exit.</p>
+      <ul class="facts">
+        <li>We went around the story and found the seller</li>
+        <li>Clean, simple, handled terms for Sylvia</li>
+        <li>Real numbers, real buyer, real timeline</li>
+        <li>Contract that works <strong>across the board</strong></li>
+      </ul>
+    </div>
+  </article>
+  <!-- Card 6 of 8 -->
+  <article class="skill-category">
+    <div class="skill-cat-icon" aria-hidden="true">
+      <!-- Handshake line icon, same stroke style as site skill icons -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 7 5l4.2 3.2a2 2 0 0 0 2.6 0L18 5l3.5 3.5-3.8 4.6a2.4 2.4 0 0 1-3.4.3l-.8-.7"/><path d="M2.5 8.5 6 13l3.2 3.2a2.1 2.1 0 0 0 3 0l.5-.5"/><path d="m8.2 14.8 1.4 1.4a1.8 1.8 0 0 0 2.5 0l2.4-2.4"/><path d="m6 13 2-2.2"/><path d="M18 13l-1.8-1.8"/></svg>
+    </div>
+    <h2 class="skill-cat-title">Deal Shape and Gaps</h2>
+    <div class="card-kicker"><strong>Card 6</strong> · Opening Shape · Options Tied to Her Decisions</div>
+
+    <div class="card-groups">
+      <div>
+        <div class="group-label">The Opening Shape</div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Price<span>$400,000</span></div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Owner financing<span>100%</span></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-label">Interest rate<span>3%</span></div><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div></div>
+        <ul class="facts" style="margin-top:16px">
+          <li><strong>$2,000/mo</strong>, starting <strong>48 hours after closing</strong></li>
+          <li>Balloon on refinance at <strong>36 months</strong></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label gold">The Math at 36 Months</div>
+        <ul class="facts gold">
+          <li>36 payments paid: <strong>$72,000</strong></li>
+          <li>Principal paid: about <strong>$37,621</strong></li>
+          <li>Interest paid: about <strong>$34,379</strong></li>
+          <li>Balloon balance: <strong>$362,379</strong></li>
+          <li>Her earlier illustration was $5,000/mo, she would rather get $500k</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label steel">Her Kicker, No Burden</div>
+        <ul class="facts steel">
+          <li><strong>5% of park profits</strong> going forward</li>
+          <li>Paid <strong>quarterly</strong>, with statements</li>
+          <li><strong>Full transparency</strong> on growth, no responsibilities</li>
+          <li>Buyout option on her share <strong>within 10 years</strong></li>
+          <li>Her portion <strong>ends at her death</strong>, does not carry beyond her</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="group-label">Options Tied to Her Decisions</div>
+        <ul class="facts">
+          <li>Higher payment, <strong>$3k–$4k/mo</strong>, trades for longer balloon or cleaner buyout</li>
+          <li>Price toward <strong>$450k</strong> trades for rate, term, or profit-share room</li>
+          <li>Rate <strong>4–5%</strong> trades for lower price or longer refinance runway</li>
+          <li>Every concession gets something back, nothing improvises live</li>
+        </ul>
+      </div>
+
+      <div class="span-all">
+        <div class="group-label gold">Gaps We Have to Close to Make This Happen</div>
+        <ul class="facts gold">
+          <li><strong>From Sylvia:</strong> current occupancy, current income, permits and inspections</li>
+          <li><strong>Systems proof:</strong> septic, power and pedestals, dated water approval</li>
+          <li><strong>Paper:</strong> title, insurance, attorney review, loan servicing</li>
+          <li><strong>Definitions:</strong> profit definition after management and reserves, buyout formula</li>
+          <li><strong>Refinance path:</strong> what the park must prove in 36 months to retire the balloon</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="demand">
+      <div class="group-label">The Principle</div>
+      <p class="demand-question">Give her options, with those options tied to her decisions, on a contract that works for everyone across the board.</p>
+      <ul class="facts">
+        <li>Monthly income, no management, no babysitting</li>
+        <li>She wins when the park wins</li>
+        <li>Transparency is the trust builder</li>
+        <li>Clean, simple, handled, or it will not land</li>
+      </ul>
+    </div>
+  </article>
+  <!-- Card 7 of 8 -->
+  <article class="skill-category">
+    <div class="skill-cat-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.9 2.2c-.8.4-1.4 1-1.4 2"/><circle cx="12" cy="16.8" r=".7" fill="currentColor"/></svg>
+    </div>
+    <h2 class="skill-cat-title">Questions to Ask</h2>
+    <div class="card-kicker"><strong>Card 7</strong> · Warm First · Numbers Second · Deal Priorities Last</div>
+    <div class="card-groups">
+      <div>
+        <div class="group-label">Family and Story</div>
+        <ul class="facts">
+          <li>When did you move to Florida?</li>
+          <li>Tell us about Stephen. When did you marry?</li>
+          <li>Tell us about Hunter. How old is he now?</li>
+          <li>What has trying to move this park since 2022 been like?</li>
+        </ul>
+      </div>
+      <div>
+        <div class="group-label gold">Her Business</div>
+        <ul class="facts gold">
+          <li>How did Nationwide start, and take off?</li>
+          <li>What is Stephen's role and skill set in the business?</li>
+          <li>What does Georgia expansion demand from you weekly?</li>
+          <li>Where does the park steal time from that growth?</li>
+        </ul>
+      </div>
+      <div>
+        <div class="group-label steel">Park Numbers</div>
+        <ul class="facts steel">
+          <li>Current occupancy, month by month this season?</li>
+          <li>Current income, and who pays what rate?</li>
+          <li>Long-term versus outage-crew mix?</li>
+          <li>What expenses truly run the park today?</li>
+        </ul>
+      </div>
+      <div>
+        <div class="group-label">Gaps and Paper</div>
+        <ul class="facts">
+          <li>Permits and inspections, what is current?</li>
+          <li>Septic, power, pedestals, water approval status?</li>
+          <li>Any title, lien, insurance, or neighbor issues?</li>
+          <li>Can additional sites go in, if property allows?</li>
+        </ul>
+      </div>
+      <div class="span-all">
+        <div class="group-label gold">Deal Priorities</div>
+        <ul class="facts gold">
+          <li>Price, monthly payment, rate, balloon timing: which matters most?</li>
+          <li>What would clean, simple, handled look like to you?</li>
+          <li>How do you want profit transparency reported?</li>
+          <li>What would make a direct contract feel like a win?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="demand">
+      <div class="group-label">How to Ask</div>
+      <p class="demand-question">Rapport and pain first. Selling question only if pain warrants it and she feels open.</p>
+      <ul class="facts">
+        <li>Questions, not statements</li>
+        <li>Let her correct our numbers</li>
+        <li>Listen for time, simplicity, trust</li>
+        <li>Never ask her to breach Mitch's contract</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Card 8 of 8 -->
+  <article class="skill-category">
+    <div class="skill-cat-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>
+    </div>
+    <h2 class="skill-cat-title">The Close</h2>
+    <div class="card-kicker"><strong>Card 8</strong> · Recap · Direct Options · Next Steps</div>
+    <div class="card-groups">
+      <div>
+        <div class="group-label">Recap What We Heard</div>
+        <ul class="facts">
+          <li>Cleaning business is booming, time is the constraint</li>
+          <li>Park runs seasonal, priced under market, invisible online</li>
+          <li>Four years of brokers, conventional system failed her</li>
+          <li>She wants it to do well, clean and simple</li>
+        </ul>
+      </div>
+      <div>
+        <div class="group-label gold">Direct Options</div>
+        <ul class="facts gold">
+          <li>Opening shape: <strong>$400k, 100% owner, 3%, $2k/mo</strong></li>
+          <li>Balloon at <strong>36 months</strong>, then <strong>5% profits</strong></li>
+          <li>Options tied to her decisions, payment, price, rate trades</li>
+          <li>Transparency quarterly, no responsibilities, buyout within 10 years</li>
+        </ul>
+      </div>
+      <div>
+        <div class="group-label steel">Next Steps</div>
+        <ul class="facts steel">
+          <li>Sylvia paper: occupancy, income, permits, inspections</li>
+          <li>Compare her paper with Mitch packet, fill gaps</li>
+          <li>Simple term sheet reflecting agreed principle</li>
+          <li>Attorney, title, servicing review before contract</li>
+        </ul>
+      </div>
+      <div>
+        <div class="group-label">Timeline</div>
+        <ul class="facts">
+          <li>Mitch contract ends <strong>Dec 31, 2026</strong></li>
+          <li>Direct negotiation opens <strong>Jan 1, 2027</strong></li>
+          <li>Goal: agreement in principle, then paper</li>
+          <li>Close target: <strong>end of March 2027</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div class="demand">
+      <div class="group-label">The Goal</div>
+      <p class="demand-question">Leave with agreement on principle: direct, clean, simple, handled, a contract that works for everyone across the board.</p>
+      <ul class="facts">
+        <li>She wins when the park wins</li>
+        <li>Monthly income, no babysitting</li>
+        <li>Real buyer, real timeline, real transparency</li>
+        <li>Next call scheduled before we hang up</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<footer>
+  <span>Brandon Guzzardo · Brand Strategist &amp; Designer, Amplified by AI</span>
+  <a href="https://www.brandonguzzardo.com/">www.brandonguzzardo.com</a>
+</footer>
+
+</body>
+</html>
