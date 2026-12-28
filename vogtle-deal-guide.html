@@ -43,13 +43,167 @@ body{
 ::-webkit-scrollbar-track{background:var(--dark)}
 ::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px}
 
-/* Header, following park-story-form.html precedent */
-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 60px;background:rgba(8,14,26,.85);border-bottom:1px solid var(--border)}
-.nav-name{text-decoration:none;font-family:'Syne',sans-serif;font-weight:800;color:var(--white);letter-spacing:.04em;white-space:nowrap}
-.nav-name span{color:var(--orange)}
-.nav-tag{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-align:right}
+/* ── NAV ───────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 60px;
+  background:rgba(8,14,26,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  transition:padding .3s;
+}
+nav.scrolled{padding:12px 60px}
+.nav-logo{
+  display:inline-flex;align-items:center;
+  text-decoration:none;
+  transition:opacity .2s;
+}
+.nav-logo:hover{opacity:0.85}
+.nav-logo img{height:40px;width:auto;display:block}
+@media(max-width:600px){
+  .nav-logo img{height:34px}
+}
+.nav-links{display:flex;gap:36px;list-style:none;align-items:center}
+.nav-links > li{position:relative}
+.nav-links a,.nav-links button.dropdown-toggle{
+  color:var(--muted);
+  text-decoration:none;
+  background:none;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  transition:color .2s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.nav-links a:hover,.nav-links button.dropdown-toggle:hover{color:var(--orange)}
+.dropdown-toggle .caret{font-size:9px;transition:transform .2s}
+.nav-links li.open .dropdown-toggle .caret{transform:rotate(180deg)}
 
-section{padding:64px 60px 96px;max-width:1120px;margin:0 auto}
+/* Dropdown menu — right-aligned since it's the last nav item */
+.dropdown-menu{
+  position:absolute;top:calc(100% + 14px);right:0;left:auto;
+  transform:translateY(-8px);
+  background:rgba(13,22,35,0.97);backdrop-filter:blur(14px);
+  border:1px solid var(--border);border-radius:8px;
+  padding:8px;min-width:240px;
+  list-style:none;
+  box-shadow:0 12px 32px rgba(0,0,0,0.5);
+  opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;
+}
+.nav-links li.open .dropdown-menu{
+  opacity:1;pointer-events:auto;
+  transform:translateY(0);
+}
+.dropdown-menu li{border-radius:4px}
+.dropdown-menu a{
+  display:block;padding:10px 14px;
+  font-size:13px;font-weight:500;
+  letter-spacing:0.5px;text-transform:none;
+  color:var(--light);text-align:left;
+  border-radius:4px;
+  transition:background .15s,color .15s;
+}
+.dropdown-menu a:hover{background:rgba(232,96,28,0.08);color:var(--orange)}
+.dropdown-menu .dm-label{
+  font-size:9px;color:var(--muted);letter-spacing:1.5px;
+  text-transform:uppercase;padding:0 14px 6px;display:block;
+}
+.dropdown-menu .dm-divider{height:1px;background:var(--border);margin:6px 0}
+.dropdown-menu .dm-status{
+  font-size:9px;color:var(--muted);letter-spacing:1px;
+  text-transform:uppercase;margin-left:8px;
+  padding:1px 6px;border-radius:4px;
+  background:rgba(108,160,200,0.1);
+}
+.dropdown-menu .dm-status.live{color:#60C878;background:rgba(80,200,120,0.1)}
+.dropdown-menu .dm-status.soon{color:var(--orange2);background:rgba(232,96,28,0.1)}
+
+/* Mobile menu sub-items (used in mobile-menu) */
+.mobile-menu-links .mm-section{
+  color:var(--muted);font-size:11px;letter-spacing:2px;
+  margin-top:8px;padding:12px 16px 4px;display:block;
+  text-transform:uppercase;
+}
+.mobile-menu-links .mm-sub{
+  padding-left:32px;font-size:13px;letter-spacing:0.8px;text-transform:none;
+}
+
+.nav-cta{
+  background:var(--orange);
+  color:#fff;
+  padding:8px 20px;
+  border-radius:4px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  transition:background .2s,transform .1s;
+}
+.nav-cta:hover{background:var(--orange2);transform:translateY(-1px)}
+
+/* ── HAMBURGER TOGGLE ─────────────────── */
+.nav-toggle{
+  display:none;
+  background:transparent;border:none;
+  cursor:pointer;
+  width:32px;height:32px;
+  flex-direction:column;justify-content:center;align-items:center;
+  gap:5px;
+  padding:0;
+  margin-left:12px;
+}
+.nav-toggle span{
+  display:block;
+  width:22px;height:2px;
+  background:var(--white);
+  border-radius:2px;
+  transition:transform .3s,opacity .2s;
+}
+.nav-toggle.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.active span:nth-child(2){opacity:0}
+.nav-toggle.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ── MOBILE MENU PANEL ─────────────────── */
+.mobile-menu{
+  position:fixed;
+  top:0;left:0;right:0;
+  background:rgba(8,14,26,0.98);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:80px 24px 32px;
+  z-index:90;
+  transform:translateY(-100%);
+  transition:transform .35s ease;
+  pointer-events:none;
+}
+.mobile-menu.open{
+  transform:translateY(0);
+  pointer-events:auto;
+}
+.mobile-menu-links{list-style:none;display:flex;flex-direction:column;gap:4px}
+.mobile-menu-links a{
+  display:block;
+  padding:14px 16px;
+  color:var(--light);
+  text-decoration:none;
+  font-size:15px;font-weight:500;
+  letter-spacing:1.5px;text-transform:uppercase;
+  border-left:2px solid transparent;
+  transition:color .2s,border-color .2s,background .2s;
+}
+.mobile-menu-links a:hover,.mobile-menu-links a:active{
+  color:var(--orange);
+  border-left-color:var(--orange);
+  background:rgba(232,96,28,0.05);
+}
+
+
+section{padding:140px 60px 96px;max-width:1120px;margin:0 auto}
 .section-eyebrow{
   display:inline-flex;align-items:center;gap:10px;
   font-size:11px;font-weight:500;
@@ -144,28 +298,94 @@ ul.facts.steel li::before{background:linear-gradient(90deg,#4A7A9B,#6BA3C8)}
 .not-proven{color:var(--orange2);font-weight:500}
 ul.facts a{color:var(--orange2);text-decoration:none}
 ul.facts a:hover{text-decoration:underline}
-footer{background:var(--dark);border-top:1px solid var(--border);padding:24px 60px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted)}
-footer a{color:var(--muted);text-decoration:none}
-footer a:hover{color:var(--orange)}
+/* ── FOOTER ────────────────────────────── */
+footer{
+  background:var(--dark);
+  border-top:1px solid var(--border);
+  padding:24px 60px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-left{font-size:13px;color:var(--muted)}
+.footer-right{
+  font-size:11px;color:var(--muted);
+  letter-spacing:1px;text-transform:uppercase;
+}
+.footer-right span{color:var(--orange)}
+.footer-social{display:flex;gap:20px}
+.footer-social a{
+  font-size:11px;color:var(--muted);text-decoration:none;
+  letter-spacing:1px;text-transform:uppercase;transition:color .2s;
+}
+.footer-social a:hover{color:var(--orange)}
+
 
 @media(max-width:760px){
-  nav{padding:16px 24px}
-  .nav-tag{display:none}
-  section{padding:44px 20px 72px}
+  section{padding:116px 20px 72px}
   .skill-category{padding:26px 22px}
   .card-groups{grid-template-columns:1fr;gap:24px}
   .demand{padding:22px 20px}
   .demand ul.facts{grid-template-columns:1fr}
-  footer{padding:20px 24px}
+}
+
+@media(max-width:900px){
+  nav{padding:16px 24px}
+  nav.scrolled{padding:12px 24px}
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+  .nav-cta{padding:7px 14px;font-size:11px;letter-spacing:0.8px}
+  footer{padding:20px 24px;flex-direction:column;gap:8px;text-align:center}
 }
 </style>
 </head>
 <body>
 
-<nav>
-  <a class="nav-name" href="https://www.brandonguzzardo.com/">BRANDON <span>GUZZARDO</span></a>
-  <div class="nav-tag">Brand Strategist &amp; Designer · Amplified by AI</div>
+<!-- ══ NAV ══════════════════════════════════ -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo" aria-label="Brandon Guzzardo — Home"><img src="images/brand-logo.png" alt="Brandon Guzzardo"></a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#ai-advantage">AI Edge</a></li>
+    <li class="has-dropdown">
+      <button class="dropdown-toggle" aria-expanded="false">Portfolio of Work <span class="caret">▾</span></button>
+      <ul class="dropdown-menu">
+        <li><span class="dm-label">Case Studies</span></li>
+        <li><a href="unzipped-live.html">Unzipped Live <span class="dm-status live">Live</span></a></li>
+        <li><a href="gorilla-marketing.html">Gorilla Marketing <span class="dm-status live">Live</span></a></li>
+        <li><a href="coming-soon.html?brand=bizy-bz">Bizy Bz Buzzar <span class="dm-status soon">Soon</span></a></li>
+        <li><a href="coming-soon.html?brand=blueprint">Blueprint Branding <span class="dm-status soon">Soon</span></a></li>
+        <li><a href="coming-soon.html?brand=roam-fetch">Roam &amp; Fetch <span class="dm-status soon">Soon</span></a></li>
+        <li class="dm-divider"></li>
+        <li><a href="portfolio.html">View All →</a></li>
+      </ul>
+    </li>
+  </ul>
+  <a href="index.html#contact" class="nav-cta">Let's Talk</a>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- ══ MOBILE MENU PANEL ════════════════════ -->
+<div class="mobile-menu" id="mobile-menu">
+  <ul class="mobile-menu-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#ai-advantage">AI Edge</a></li>
+    <li><span class="mm-section">Portfolio of Work</span></li>
+    <li><a class="mm-sub" href="unzipped-live.html">Unzipped Live</a></li>
+    <li><a class="mm-sub" href="gorilla-marketing.html">Gorilla Marketing</a></li>
+    <li><a class="mm-sub" href="coming-soon.html?brand=bizy-bz">Bizy Bz Buzzar</a></li>
+    <li><a class="mm-sub" href="coming-soon.html?brand=blueprint">Blueprint Branding</a></li>
+    <li><a class="mm-sub" href="coming-soon.html?brand=roam-fetch">Roam &amp; Fetch</a></li>
+    <li><a class="mm-sub" href="portfolio.html">View All →</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</div>
+
+
 
 <section>
   <div class="section-eyebrow">Vogtle Guide</div>
@@ -703,10 +923,85 @@ footer a:hover{color:var(--orange)}
   </article>
 </section>
 
+<!-- ══ FOOTER ════════════════════════════════ -->
 <footer>
-  <span>Brandon Guzzardo · Brand Strategist &amp; Designer, Amplified by AI</span>
-  <a href="https://www.brandonguzzardo.com/">www.brandonguzzardo.com</a>
+  <div class="footer-left">© 2026 Brandon Guzzardo</div>
+  <div class="footer-social">
+    <a href="https://www.facebook.com/profile.php?id=100000870251566" target="_blank" rel="noopener">Facebook</a>
+    <a href="https://www.linkedin.com/in/brandon-guzzardo-a50151447" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://www.instagram.com/brandonguzzardo" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <div class="footer-right">Built with <span>AI</span> · Designed with Intent</div>
 </footer>
 
+
+<script>
+/* ── SCROLL NAV ──────────────────────────── */
+window.addEventListener('scroll',function(){
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+/* ── NAV DROPDOWN TOGGLE (desktop) ───────── */
+(function(){
+  document.querySelectorAll('.has-dropdown').forEach(li=>{
+    const btn=li.querySelector('.dropdown-toggle');
+    if(!btn)return;
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      document.querySelectorAll('.has-dropdown.open').forEach(other=>{
+        if(other!==li)other.classList.remove('open');
+      });
+      const opened=li.classList.toggle('open');
+      btn.setAttribute('aria-expanded',opened?'true':'false');
+    });
+  });
+  document.addEventListener('click',function(){
+    document.querySelectorAll('.has-dropdown.open').forEach(li=>{
+      li.classList.remove('open');
+      const btn=li.querySelector('.dropdown-toggle');
+      if(btn)btn.setAttribute('aria-expanded','false');
+    });
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      document.querySelectorAll('.has-dropdown.open').forEach(li=>{
+        li.classList.remove('open');
+        const btn=li.querySelector('.dropdown-toggle');
+        if(btn)btn.setAttribute('aria-expanded','false');
+      });
+    }
+  });
+})();
+
+/* ── MOBILE MENU TOGGLE ──────────────────── */
+(function(){
+  const toggle=document.getElementById('nav-toggle');
+  const menu=document.getElementById('mobile-menu');
+  if(!toggle||!menu)return;
+  function close(){
+    toggle.classList.remove('active');
+    menu.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+    document.body.style.overflow='';
+  }
+  toggle.addEventListener('click',function(){
+    const isOpen=menu.classList.toggle('open');
+    toggle.classList.toggle('active',isOpen);
+    toggle.setAttribute('aria-expanded',isOpen?'true':'false');
+    document.body.style.overflow=isOpen?'hidden':'';
+  });
+  // Close menu when any link is tapped
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+  // Close menu on resize to desktop
+  window.addEventListener('resize',function(){
+    if(window.innerWidth>900&&menu.classList.contains('open'))close();
+  });
+  // Close on Escape
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&menu.classList.contains('open'))close();
+  });
+})();
+
+</script>
 </body>
 </html>
